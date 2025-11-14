@@ -1,0 +1,73 @@
+#include <stdio.h>
+
+// ================================
+// Função recursiva: TORRE
+// ================================
+void moverTorre(int passo, int total) {
+    if (passo > total) {
+        return; // condição de parada da recursão
+    }
+    printf("Direita (%d)\n", passo);
+    moverTorre(passo + 1, total); // chamada recursiva
+}
+
+// ================================
+// Função recursiva: BISPO
+// ================================
+void moverBispo(int passoAtual, int total) {
+    if (passoAtual > total) {
+        return; // condição de parada
+    }
+
+    printf("Cima, Direita (%d)\n", passoAtual);
+    moverBispo(passoAtual + 1, total); // chamada recursiva
+}
+
+// ================================
+// Função recursiva: RAINHA
+// ================================
+void moverRainha(int passo, int total) {
+    if (passo > total) {
+        return; // condição de parada
+    }
+    printf("Esquerda (%d)\n", passo);
+    moverRainha(passo + 1, total); // chamada recursiva
+}
+
+// ================================
+// Função: CAVALO (loops complexos)
+// ================================
+void moverCavalo() {
+    printf("Movimento do CAVALO:\n");
+    // Movimento do Cavalo: duas casas para cima e uma para a direita
+    printf("Cima (1)\n");
+    printf("Cima (2)\n");
+    printf("Direita (1)\n");
+    printf("\n");
+}
+
+// ================================
+// Função principal (main)
+// ================================
+int main() {
+    // Movimento da TORRE (recursivo)
+    printf("Movimento da TORRE:\n");
+    moverTorre(1, 5);
+    printf("\n");
+
+    // Movimento do BISPO (recursivo)
+    printf("Movimento do BISPO:\n");
+    moverBispo(1, 5);
+    printf("\n");
+
+    // Movimento da RAINHA (recursivo)
+    printf("Movimento da RAINHA:\n");
+    moverRainha(1, 8);
+    printf("\n");
+
+    // Movimento do CAVALO (loops complexos)
+    moverCavalo();
+
+    printf("Simulação concluída!\n");
+    return 0;
+}
